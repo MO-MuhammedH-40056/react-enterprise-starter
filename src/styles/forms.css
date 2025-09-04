@@ -1,0 +1,38 @@
+.form-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 1.25rem;
+  border-radius: 1rem;
+  margin-top: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+/* New form input styling */
+input {
+  width: 100%;
+  padding: .5rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--panel);
+  color: var(--text);
+}
+
+input:focus {
+  outline: 2px solid var(--brand);
+}
+
+label {
+  display: grid;
+  gap: .25rem;
+}
+.error {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+

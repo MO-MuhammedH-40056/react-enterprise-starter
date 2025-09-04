@@ -1,0 +1,82 @@
+/* App shell layout */
+.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* Main content area */
+.main {
+  padding:1.25rem 0;
+}
+
+/* Content with sidebar navigation */
+.content-with-nav {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+
+}
+
+/* Sidebar navigation */
+.side-nav {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 1rem;
+  padding: 0.75rem;
+  height: fit-content;
+  position: sticky;
+  top: 1rem;
+}
+
+.side-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.6rem;
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Hover effect (but don’t override active state) */
+.side-nav a:hover:not(.active) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Active (selected) nav item */
+.side-nav a.active {
+  color: var(--brand);
+  font-weight: bold;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.18),
+    rgba(167, 139, 250, 0.18)
+  );
+}
+
+/* Responsive: collapse sidebar under content */
+@media (max-width: 860px) {
+  .content-with-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    position: static;
+    order: 2;
+    margin-top: 1rem;
+  }
+}

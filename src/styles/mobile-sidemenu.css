@@ -1,0 +1,51 @@
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 0;
+    right: -260px;              /* hidden offscreen by default */
+    height: 100%;
+    width: 260px;
+    flex-direction: column;
+    background: var(--panel);
+    padding: 1rem;
+    border-left: 1px solid var(--border);
+    transition: right 0.3s ease;
+    display: flex;
+    gap: 0.75rem;
+    z-index: 1000;
+  }
+
+  .header-nav.open {
+    right: 0;                   /* slide in */
+  }
+
+  .header-nav a {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    width: 100%;
+  }
+
+  .header-nav a:hover:not(.active) {
+    background: rgba(0,0,0,0.05);
+  }
+
+  .theme-toggle {
+    margin-top: auto;           /* push theme toggle to bottom */
+    align-self: flex-start;
+  }
+}
+
+/* Overlay behind drawer */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
